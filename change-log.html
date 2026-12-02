@@ -100,45 +100,24 @@
       color: var(--gold-light);
     }
 
-    .hero {
-      position: relative;
-      overflow: hidden;
-      padding-block: clamp(48px, 7vw, 84px) clamp(42px, 6vw, 72px);
-      background: var(--navy);
-      color: var(--white);
-    }
+    .page-main { padding-block: clamp(24px, 4vw, 45px) 56px; }
+    .change-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 20px; margin-bottom: 16px; }
+    .change-heading h1 { color: var(--navy); font-size: clamp(1.75rem, 4vw, 2.6rem); line-height: 1.12; letter-spacing: -0.04em; }
+    .change-heading a { color: var(--navy-soft); font-weight: 600; text-underline-offset: 3px; }
 
-    .hero::after {
-      position: absolute;
-      inset: -160px -90px auto auto;
-      width: 390px;
-      aspect-ratio: 1;
-      border: 1px solid rgba(228, 189, 88, 0.24);
-      border-radius: 50%;
-      box-shadow: 0 0 0 38px rgba(228, 189, 88, 0.06);
-      pointer-events: none;
-      content: "";
-    }
+    .change-grid { overflow-x: auto; border: 1px solid #b0c8da; border-radius: 10px; background: #fff; }
+    .change-grid:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    .change-grid table { width: 100%; min-width: 760px; border-collapse: collapse; font-size: 0.94rem; line-height: 1.45; text-align: left; }
+    .change-grid thead th { padding: 11px 12px; background: #193750; color: var(--white); font-weight: 700; }
+    .change-grid tbody th, .change-grid td { padding: 12px; border-top: 1px solid #bfd5e3; vertical-align: top; }
+    .change-grid tbody th { min-width: 160px; font-weight: 600; }
+    .change-grid th + th, .change-grid th + td, .change-grid td + td { border-left: 1px solid #c9dce8; }
+    .change-grid thead th + th { border-left-color: #456178; }
+    .change-grid tbody tr:nth-child(odd) { background: #edf3f8; }
+    .change-grid th:is(:first-child, :nth-child(3), :nth-child(4), :last-child),
+    .change-grid td:is(:first-child, :nth-child(3), :nth-child(4), :last-child) { white-space: nowrap; }
+    .change-grid tbody td:first-child { font-variant-numeric: tabular-nums; }
 
-    .hero-inner { position: relative; z-index: 1; }
-
-    .eyebrow, .detail-label {
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-
-    .eyebrow { color: var(--gold-light); }
-    h1 { margin-block: 9px 15px; font-size: clamp(3.25rem, 8vw, 6rem); letter-spacing: -0.06em; line-height: 1; }
-    .hero-subtitle { max-width: 62ch; color: #e0e4e9; font-size: clamp(1rem, 2vw, 1.14rem); }
-
-    .page-main { padding-block: clamp(34px, 5vw, 58px) clamp(42px, 6vw, 72px); }
-    .workbook { max-width: 44rem; border: 1px solid var(--line); border-radius: 20px; padding: clamp(20px, 4vw, 32px); background: var(--white); box-shadow: var(--shadow); }
-    .workbook h2 { color: var(--navy); font-size: 1.5rem; line-height: 1.2; }
-    .workbook p { margin-top: 10px; color: var(--muted); }
-    .workbook a { display: inline-block; margin-top: 18px; padding: 8px 16px; border-radius: 30px; background: var(--navy); color: var(--white); font-weight: 700; text-decoration: none; }
-    .workbook a:hover { background: var(--navy-soft); }
     .site-footer { background: var(--navy); color: #e0e4e9; font-size: 0.9rem; }
     .footer-inner { padding-block: 24px; }
     @media (max-width: 760px) {
@@ -173,19 +152,59 @@
       </div>
     </nav>
   </header>
-  <main id="main-content">
-    <section class="hero" aria-labelledby="page-title">
-      <div class="hero-inner">
-        <p class="eyebrow">Aeroppi</p>
-        <h1 id="page-title">Change Log</h1>
-      </div>
-    </section>
-    <div class="page-main">
-      <section class="workbook" aria-labelledby="workbook-title">
-        <h2 id="workbook-title">Change Log workbook</h2>
-        <p>Open the workbook in Excel for the web. Sign in with your school account if prompted.</p>
-        <a href="https://csula-my.sharepoint.com/:x:/g/personal/nbattug_calstatela_edu/cQq8HhTxw819QpHV8yAdbNH6EgUCAW3Nae9Rxia-sSaLLgpabw" target="_blank" rel="noopener">Open Change Log in Excel (new tab)</a>
-      </section>
+  <main id="main-content" class="page-main">
+    <div class="change-heading">
+      <h1 id="page-title">Aeroppi Website Change Log</h1>
+      <a href="https://csula-my.sharepoint.com/:x:/g/personal/nbattug_calstatela_edu/cQq8HhTxw819QpHV8yAdbNH6EgUCAW3Nae9Rxia-sSaLLgpabw" target="_blank" rel="noopener">Open Change Log in Excel (new tab)</a>
+    </div>
+    <div class="change-grid" role="region" aria-labelledby="page-title" tabindex="0">
+      <table aria-labelledby="page-title">
+        <thead>
+          <tr><th scope="col">Date</th><th scope="col">What they asked for</th><th scope="col">Who asked</th><th scope="col">Decision</th><th scope="col">Why</th><th scope="col">Status</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><time datetime="2026-10-27">10/27/26</time></td>
+            <th scope="row">Upload picture</th>
+            <td>Apryl</td>
+            <td>Approved</td>
+            <td>Apryl wanted clients to be able to upload pictures of issues because a photo can be easier than explaining the issue in words.</td>
+            <td>Completed</td>
+          </tr>
+          <tr>
+            <td><time datetime="2026-10-27">10/27/26</time></td>
+            <th scope="row">Invoice upload</th>
+            <td>Apryl</td>
+            <td>Declined</td>
+            <td>The client wanted admins to upload vendor invoices to each ticket or job. The team declined because it does not serve the project goal.</td>
+            <td>Not applicable</td>
+          </tr>
+          <tr>
+            <td><time datetime="2026-10-27">10/27/26</time></td>
+            <th scope="row">Vendor list along with quotes</th>
+            <td>Apryl</td>
+            <td>Approved</td>
+            <td>Apryl wanted a place to list all vendors and their price quotes for specific jobs.</td>
+            <td>Completed</td>
+          </tr>
+          <tr>
+            <td><time datetime="2026-11-24">11/24/26</time></td>
+            <th scope="row">Revisited invoice upload for the vendor page</th>
+            <td>Apryl</td>
+            <td>Approved</td>
+            <td>Revisited the ability to upload invoices to the vendor page.</td>
+            <td>Completed</td>
+          </tr>
+          <tr>
+            <td><time datetime="2026-12-01">12/01/26</time></td>
+            <th scope="row">Mobile Friendly</th>
+            <td>Nancy</td>
+            <td>Approved</td>
+            <td>Apryl is often on the go, so the site needs to work well on mobile.</td>
+            <td>Completed</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </main>
   <footer class="site-footer">
