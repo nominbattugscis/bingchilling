@@ -457,6 +457,215 @@
     .report[hidden] {
   display: none;
 }
+
+    /* Keep the original Week 12 report styles local to that report. */
+    #week12 { --shadow: 0 22px 60px rgba(11, 31, 58, 0.10); }
+
+    @scope (#week12) {
+      .report-card {
+        background: var(--white);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+      }
+
+      .report-header {
+        background: linear-gradient(120deg, var(--navy-soft), var(--navy));
+        padding: 40px;
+        color: white;
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: 20px;
+      }
+
+      .report-header h2 {
+        font-size: clamp(2.3rem, 5vw, 3.7rem);
+        margin: 12px 0;
+        line-height: 1;
+        letter-spacing: -0.04em;
+      }
+
+      .report-meta {
+        color: rgba(255,253,247,0.75);
+        font-size: 0.9rem;
+        margin: 0;
+      }
+
+      .status-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border-radius: 30px;
+        background: #e0efdf;
+        color: #24572a;
+        padding: 10px 18px;
+        font-size: 0.85rem;
+        font-weight: 800;
+      }
+
+      .report-content {
+        padding: 40px;
+      }
+
+      .report-section {
+        padding: 30px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .report-section:first-child {
+        padding-top: 0;
+      }
+
+      .report-section:last-child {
+        padding-bottom: 0;
+        border-bottom: 0;
+      }
+
+      .section-label {
+        color: var(--gold);
+        font-size: 0.8rem;
+        font-weight: 800;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        margin: 0 0 18px;
+      }
+
+      .goal-panel {
+        background: var(--cream-deep);
+        padding: 25px;
+        border-left: 5px solid var(--gold-fill);
+        border-radius: 0 14px 14px 0;
+      }
+
+      .goal-panel p {
+        margin: 0;
+        font-size: 1.05rem;
+      }
+
+      .executive-summary {
+        font-size: 1.08rem;
+        margin: 0;
+      }
+
+      /* TASKS */
+
+      .two-column {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 30px;
+      }
+
+      .task-card {
+        background: #f9f6ee;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 20px;
+        margin-bottom: 14px;
+      }
+
+      .task-owner {
+        display: block;
+        color: var(--navy);
+        font-size: 1rem;
+        font-weight: 800;
+        margin-bottom: 6px;
+      }
+
+      .task-card p {
+        margin: 0;
+      }
+
+      /* STATUS */
+
+      .status-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 15px;
+      }
+
+      .status-box {
+        padding: 24px;
+        background: #f9f6ee;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+      }
+
+      .status-box h4 {
+        margin: 0 0 10px;
+        color: var(--gold);
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .status-box strong {
+        display: block;
+        color: var(--navy);
+        font-size: 1.1rem;
+        margin-bottom: 8px;
+      }
+
+      .status-box p {
+        margin: 0;
+        font-size: 0.95rem;
+      }
+
+      /* DESIGN PRINCIPLES */
+
+      .principles-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .principle {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 13px;
+        border-radius: 10px;
+        background: #f9f6ee;
+      }
+
+      .principle-check {
+        width: 22px;
+        height: 22px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid #b9bec6;
+        border-radius: 5px;
+      }
+
+      .principle.checked .principle-check {
+        background: #e0efdf;
+        color: #24572a;
+        border-color: #8faf8f;
+        font-weight: 800;
+      }
+
+      /* REFLECTION */
+
+      .reflection-panel {
+        background: var(--cream-deep);
+        padding: 30px;
+        border-radius: 16px;
+      }
+
+      .reflection-panel p {
+        margin: 0;
+        font-size: 1.04rem;
+      }
+
+      @media (max-width: 760px) {
+        .report-header, .report-content { padding: 25px; }
+        .two-column, .status-grid, .principles-grid { grid-template-columns: 1fr; }
+      }
+    }
   </style>
 </head>
 
@@ -531,14 +740,331 @@
       <label for="week-select">
         Select reporting period
         <select id="week-select" class="week-select">
+          <option value="week12">Week 12</option>
           <option value="week11">Week 11</option>
           <option value="week10">Week 10</option>
         </select>
       </label>
     </div>
 
+<!-- WEEK 12 -->
+<article class="report" id="week12">
+    <div class="report-card">
+
+      <!-- REPORT HEADER -->
+
+      <div class="report-header">
+
+        <div>
+          <p class="eyebrow">
+            Bīngqílín · Weekly Status Report
+          </p>
+
+          <h2>Week 12</h2>
+
+          <p class="report-meta">
+            Report Author: Chris
+          </p>
+
+          <p class="report-meta">
+            Exported: November 18, 2026
+          </p>
+        </div>
+
+        <span class="status-badge">
+          <span aria-hidden="true">●</span>
+          On Track
+        </span>
+
+      </div>
+
+      <div class="report-content">
+
+        <!-- PROJECT GOAL -->
+
+        <section class="report-section">
+
+          <h4 class="section-label">
+            Project Goal
+          </h4>
+
+          <div class="goal-panel">
+            <p>
+              Our goal is to prepare a functional prototype
+              for presentation, then use the feedback we
+              receive to fix remaining issues and improve
+              the website and app.
+            </p>
+          </div>
+
+        </section>
+
+        <!-- EXECUTIVE SUMMARY -->
+
+        <section class="report-section">
+
+          <h4 class="section-label">
+            Executive Summary
+          </h4>
+
+          <p class="executive-summary">
+            We worked on triaging some of the bugs our
+            prototype had and are continuing to move
+            forward. This week's focus was fine-tuning.
+            Worked on some documentation.
+          </p>
+
+        </section>
+
+        <!-- ACCOMPLISHMENTS AND NEXT WEEK -->
+
+        <section class="report-section">
+
+          <div class="two-column">
+
+            <div>
+
+              <h4 class="section-label">
+                Accomplishments This Week
+              </h4>
+
+              <div class="task-card">
+                <span class="task-owner">Nancy</span>
+                <p>
+                  Met with the client and went over
+                  the pre-handoff documentation.
+                </p>
+              </div>
+
+              <div class="task-card">
+                <span class="task-owner">Nomin</span>
+                <p>
+                  Report author and updated teamsite/Github
+                </p>
+              </div>
+
+              <div class="task-card">
+                <span class="task-owner">Chris</span>
+                <p>
+                  Proofread the handoff document
+                </p>
+              </div>
+
+              <div class="task-card">
+                <span class="task-owner">Fei</span>
+                <p>
+                  Worked with Chris to on proofreading
+                  the handoff document
+                </p>
+              </div>
+
+            </div>
+
+            <div>
+
+              <h4 class="section-label">
+                Plan For Next Week
+              </h4>
+
+              <div class="task-card">
+                <span class="task-owner">Nancy</span>
+                <p>
+                  Present final prototype to the client
+                </p>
+              </div>
+
+              <div class="task-card">
+                <span class="task-owner">Nomin</span>
+                <p>
+                  Edit the Github and team site to ensure
+                  it matches design principles
+                </p>
+              </div>
+
+              <div class="task-card">
+                <span class="task-owner">Chris</span>
+                <p>
+                  Address any vendor issues from the client
+                  after Nancy's meet
+                </p>
+              </div>
+
+              <div class="task-card">
+                <span class="task-owner">Fei</span>
+                <p>
+                  Complete final QA testing for the
+                  administrator and client portals and
+                  document any remaining bugs after the edits
+                </p>
+              </div>
+
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- CLIENT INTERACTIONS -->
+
+        <section class="report-section">
+
+          <h4 class="section-label">
+            Client Interactions, Risks &amp; Blockers
+          </h4>
+
+          <div class="status-grid">
+
+            <div class="status-box">
+              <h4>Client Contact</h4>
+              <strong>Ongoing Communication</strong>
+              <p>
+                Ongoing contact via messages
+                and a team Zoom meeting.
+              </p>
+            </div>
+
+            <div class="status-box">
+              <h4>Risks</h4>
+              <strong>None</strong>
+              <p>
+                No risks reported.
+              </p>
+            </div>
+
+            <div class="status-box">
+              <h4>Blockers</h4>
+              <strong>None</strong>
+              <p>
+                No blockers reported.
+              </p>
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- DESIGN PRINCIPLES -->
+
+        <section class="report-section">
+
+          <h4 class="section-label">
+            Design Principles Check
+          </h4>
+
+          <div class="principles-grid"
+               aria-label="Design principles checklist">
+
+            <div class="principle">
+              <span class="principle-check"
+                    aria-hidden="true"></span>
+              <span>
+                1. Design meaningful systems
+              </span>
+            </div>
+
+            <div class="principle checked">
+              <span class="principle-check"
+                    aria-hidden="true">✓</span>
+              <span>
+                2. User-first design
+              </span>
+            </div>
+
+            <div class="principle checked">
+              <span class="principle-check"
+                    aria-hidden="true">✓</span>
+              <span>
+                3. Remember the why
+              </span>
+            </div>
+
+            <div class="principle checked">
+              <span class="principle-check"
+                    aria-hidden="true">✓</span>
+              <span>
+                4. Everything on the screen is intentional
+              </span>
+            </div>
+
+            <div class="principle">
+              <span class="principle-check"
+                    aria-hidden="true"></span>
+              <span>
+                5. Accessibility as a foundation
+              </span>
+            </div>
+
+            <div class="principle">
+              <span class="principle-check"
+                    aria-hidden="true"></span>
+              <span>
+                6. Look, presentation and content
+              </span>
+            </div>
+
+            <div class="principle checked">
+              <span class="principle-check"
+                    aria-hidden="true">✓</span>
+              <span>
+                7. Consistency
+              </span>
+            </div>
+
+            <div class="principle checked">
+              <span class="principle-check"
+                    aria-hidden="true">✓</span>
+              <span>
+                8. Error prevention and recovery
+              </span>
+            </div>
+
+            <div class="principle">
+              <span class="principle-check"
+                    aria-hidden="true"></span>
+              <span>
+                9. Creative exploration
+              </span>
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- TEAM REFLECTION -->
+
+        <section class="report-section">
+
+          <h4 class="section-label">
+            Team Reflection — What We Learned
+          </h4>
+
+          <div class="reflection-panel">
+
+            <p>
+              We focused on working side by side with the
+              client to fine tune any bugs and concerns
+              they had about our added features. While
+              we want to continue to pursue creative
+              exploration, we made sure that what we
+              have currently works before moving on.
+              It was great to get some constructive
+              feedback, but also very motivating to hear
+              that we are on track with what the client
+              wanted. Next week we will continue to
+              revise until it is fully functional
+            </p>
+
+          </div>
+
+        </section>
+
+      </div>
+
+    </div>
+</article>
+
 <!-- WEEK 11 -->
-<article class="report" id="week11">
+<article class="report" id="week11" hidden>
 
   <div class="report-header">
     <div class="report-header-top">
