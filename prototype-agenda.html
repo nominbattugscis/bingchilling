@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Presenter lineup and goals for the AeroPPI prototype demo.">
+  <title>Prototype Agenda | Bing Chilling</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0b1f3a;
+      --cream: #fbf6e9;
+      --cream-deep: #f2e8d1;
+      --gold: #8a6500;
+      --gold-light: #e4bd58;
+      --ink: #132238;
+      --muted: #5b6572;
+      --white: #fffdf7;
+      --line: rgba(11, 31, 58, 0.14);
+      --shadow: 0 22px 60px rgba(11, 31, 58, 0.10);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-padding-top: 96px; }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--ink);
+      font-family: "Outfit", "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid var(--gold-light); outline-offset: 4px; }
+    p, h1, h2, h3, dl, dd { margin: 0; }
+
+    .skip-link {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 30;
+      transform: translateY(-160%);
+      border-radius: 20px;
+      padding: 10px 15px;
+      background: var(--white);
+      color: var(--navy);
+    }
+
+    .skip-link:focus { transform: translateY(0); }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 31, 58, 0.97);
+      color: var(--white);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .nav-wrap, .hero-inner, .page-main, .footer-inner {
+      width: min(100%, 1180px);
+      margin-inline: auto;
+      padding-inline: clamp(20px, 4vw, 40px);
+    }
+
+    .nav-wrap {
+      min-height: 76px;
+      padding-block: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-size: 1.1rem;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .brand-mark { color: var(--gold-light); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+
+    .nav-links a {
+      padding: 8px 12px;
+      border-radius: 30px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .nav-links a:hover, .nav-links a[aria-current="page"] {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--gold-light);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding-block: clamp(48px, 7vw, 84px) clamp(42px, 6vw, 72px);
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .hero::after {
+      position: absolute;
+      inset: -160px -90px auto auto;
+      width: 390px;
+      aspect-ratio: 1;
+      border: 1px solid rgba(228, 189, 88, 0.24);
+      border-radius: 50%;
+      box-shadow: 0 0 0 38px rgba(228, 189, 88, 0.06);
+      pointer-events: none;
+      content: "";
+    }
+
+    .hero-inner { position: relative; z-index: 1; }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow { color: var(--gold-light); }
+    h1 { margin-block: 9px 15px; font-size: clamp(3.25rem, 8vw, 6rem); letter-spacing: -0.06em; line-height: 1; }
+    .hero-subtitle { max-width: 62ch; color: #e0e4e9; font-size: clamp(1rem, 2vw, 1.14rem); }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .hero-actions a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 9px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: 30px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .hero-actions a:first-child {
+      border-color: var(--gold-light);
+      background: var(--gold-light);
+      color: var(--navy);
+    }
+
+    .hero-actions a:hover { text-decoration: underline; }
+    .page-main { padding-block: clamp(34px, 5vw, 58px) clamp(42px, 6vw, 72px); }
+    h2 { color: var(--navy); font-size: clamp(1.65rem, 4vw, 2.55rem); line-height: 1.12; letter-spacing: -0.04em; }
+
+    .presenters, .goals {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .presenters { margin-top: 19px; }
+    .goals { margin-top: clamp(30px, 5vw, 52px); }
+
+    .presenter, .goal {
+      padding: clamp(18px, 2.5vw, 28px);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+    }
+
+    .presenter { background: var(--white); box-shadow: var(--shadow); }
+    .presenter h3 { color: var(--navy); font-size: 1.4rem; line-height: 1.2; }
+    .presenter .role { margin-top: 4px; color: var(--gold); font-weight: 700; }
+    .presenter .description { margin-top: 12px; color: var(--muted); }
+
+    .goal { border-left: 4px solid var(--gold-light); background: var(--cream-deep); }
+    .goal h2 { font-size: clamp(1.4rem, 3vw, 1.8rem); }
+    .goal p { margin-top: 10px; }
+
+    .walkthrough-title { margin-bottom: 5px; color: var(--white); font-size: 1.1rem; letter-spacing: 0; }
+
+    .site-footer { background: var(--navy); color: #e0e4e9; font-size: 0.9rem; }
+    .footer-inner { padding-block: 24px; }
+
+    @media (max-width: 760px) {
+      .site-header { position: static; }
+      .nav-wrap { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .nav-links { margin-left: -8px; gap: 2px; }
+      .nav-links a { padding-inline: 8px; }
+      .presenters, .goals { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="nav-wrap" aria-label="Website navigation">
+      <a class="brand" href="index.html">Bing <span class="brand-mark">Chilling</span></a>
+      <div class="nav-links">
+        <a href="index.html">Team Charter</a>
+        <a href="https://aeroppi.com/">Prototype</a>
+        <a href="prototype-agenda.html" aria-current="page">Prototype Agenda</a>
+        <a href="weekly-reports.html">Weekly Status Reports</a>
+        <a href="testplan.html">Test Plan</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-inner">
+        <p class="eyebrow">AeroPPI · Live Demo</p>
+        <h1 id="page-title">Prototype Agenda</h1>
+        <h2 class="walkthrough-title">What You’ll See</h2>
+        <p class="hero-subtitle">A live walkthrough of one property issue, from the first inspection photo to a completed repair and a client update.</p>
+        <div class="hero-actions">
+          <a href="https://aeroppi.com/">Open the prototype</a>
+          <a href="testplan.html">View the test plan</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="page-main">
+      <section aria-labelledby="introductions-title">
+        <h2 id="introductions-title">Introductions</h2>
+        <div class="presenters">
+          <article class="presenter">
+            <h3>Nancy</h3>
+            <p class="role">Client experience</p>
+            <p class="description">How clients view tasks, checklists, and property updates.</p>
+          </article>
+          <article class="presenter">
+            <h3>Chris</h3>
+            <p class="role">Inspections and service requests</p>
+            <p class="description">How the team documents an inspection finding and turns it into a service ticket.</p>
+          </article>
+          <article class="presenter">
+            <h3>Nomin</h3>
+            <p class="role">Repair coordination and closeout</p>
+            <p class="description">How the team schedules a contractor, tracks quotes and invoices, and shares the outcome with the client.</p>
+          </article>
+          <article class="presenter">
+            <h3>Fei</h3>
+            <p class="role">QA</p>
+            <p class="description">How we test the workflow from inspection through the final client update.</p>
+          </article>
+        </div>
+      </section>
+
+      <div class="goals">
+        <section class="goal" aria-labelledby="meeting-goal-title">
+          <h2 id="meeting-goal-title">Meeting Goal</h2>
+          <p>Tell us what feels clear, where you’d get stuck, and what’s missing from your day-to-day workflow.</p>
+        </section>
+        <section class="goal" aria-labelledby="project-goal-title">
+          <h2 id="project-goal-title">Project Goal</h2>
+          <p>Give property teams one place to track maintenance from inspection through repair and give clients a clear view of what’s happening at their property.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">Bing Chilling · Human-Centered Design · 2026</div>
+  </footer>
+</body>
+</html>
