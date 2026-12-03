@@ -82,6 +82,9 @@
     }
 
     .brand span { color: var(--gold-light); }
+    .nav-menu { margin-left: auto; }
+    .nav-menu > summary { display: none; }
+    .nav-menu:not([open]) .nav-links { display: flex; }
 
     .nav-links {
       display: flex;
@@ -102,7 +105,8 @@
     }
 
     .nav-links a:hover,
-    .nav-links a.active {
+    .nav-links a.active,
+    .nav-links a[aria-current="page"] {
       background: rgba(255,255,255,.12);
       color: white;
     }
@@ -666,6 +670,23 @@
         .two-column, .status-grid, .principles-grid { grid-template-columns: 1fr; }
       }
     }
+
+    @media (max-width: 1080px) {
+      .site-header { position: static; }
+      .nav-wrap { flex-wrap: wrap; align-items: center; gap: 8px 20px; padding-block: 12px; }
+      .nav-menu { flex: 1 0 100%; margin-left: 0; }
+      .nav-menu > summary { display: block; width: fit-content; margin-left: auto; padding: 7px 14px; border: 1px solid rgba(255,255,255,.32); border-radius: 999px; color: var(--white); cursor: pointer; font-size: .9rem; font-weight: 700; list-style: none; }
+      .nav-menu > summary::-webkit-details-marker { display: none; }
+      .nav-menu > summary:focus-visible { outline: 3px solid var(--gold-light); outline-offset: 3px; }
+      .nav-menu > summary::after { content: " +"; color: var(--gold-light); }
+      .nav-menu[open] > summary::after { content: " −"; }
+      .nav-menu:not([open]) .nav-links { display: none; }
+      .nav-menu[open] .nav-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; overflow: visible; margin-top: 8px; padding-bottom: 0; }
+    }
+
+    @media (max-width: 600px) {
+      .nav-menu[open] .nav-links { grid-template-columns: minmax(0, 1fr); }
+    }
   </style>
 </head>
 
@@ -678,63 +699,21 @@
   <!-- NAVIGATION -->
   <header class="site-header">
     <nav class="nav-wrap" aria-label="Main navigation">
-      <a class="brand" href="index.html">
-        Bing <span>Chilling</span>
-      </a>
-
-      <ul class="nav-links">
-        <li>
-          <a href="index.html">Team Charter</a>
-        </li>
-        <li>
-          <a href="index.html#identity">Identity</a>
-        </li>
-        <li>
-          <a href="index.html#purpose">Purpose</a>
-        </li>
-        <li>
-          <a href="index.html#communication">Communication</a>
-        </li>
-        <li>
-          <a href="index.html#decisions">Decisions</a>
-        </li>
-        <li>
-          <a href="index.html#agreements">Agreements</a>
-        </li>
-        <li>
-          <a href="index.html#conflict">Conflict</a>
-        </li>
-        <li>
-          <a href="index.html#success">Success</a>
-        </li>
-        <li>
-          <a href="index.html#personas">Personas</a>
-        </li>
-        <li>
-          <a href="index.html#process-map">Process Map</a>
-        </li>
-        <li>
-          <a href="prototype.html">Prototype</a>
-        </li>
-        <li>
-          <a href="prototype-agenda.html">Prototype Agenda</a>
-        </li>
-        <li>
-          <a href="weekly-reports.html"
-             class="active"
-             aria-current="page">
-            Weekly Status Reports
-          </a>
-        </li>
-        <li>
-          <a href="testplan.html">Test Plan</a>
-        </li>
-        <li>
-          <a href="change-log.html">
-            Change Log
-          </a>
-        </li>
-      </ul>
+      <a class="brand" href="index.html">Bing <span>Chilling</span></a>
+      <details class="nav-menu" open>
+        <summary>Menu</summary>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#team-charter">Team Charter</a></li>
+          <li><a href="index.html#personas">Personas</a></li>
+          <li><a href="index.html#process-map">Process Map</a></li>
+          <li><a href="prototype.html">Prototype</a></li>
+          <li><a href="prototype-agenda.html">Prototype Agenda</a></li>
+          <li><a href="weekly-reports.html" aria-current="page">Weekly Status Reports</a></li>
+          <li><a href="testplan.html">Test Plan</a></li>
+          <li><a href="change-log.html">Change Log</a></li>
+        </ul>
+      </details>
     </nav>
   </header>
 
@@ -1611,6 +1590,13 @@
 
   // Display the latest report when the page opens
   showReport(weekSelect.value);
+</script>
+<script>
+  const navigationMenu = document.querySelector(".nav-menu");
+  const desktopNavigation = window.matchMedia("(min-width: 1081px)");
+  const syncNavigationMenu = () => { navigationMenu.open = desktopNavigation.matches; };
+  syncNavigationMenu();
+  desktopNavigation.addEventListener("change", syncNavigationMenu);
 </script>
 
 </body>

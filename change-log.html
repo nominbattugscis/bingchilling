@@ -85,7 +85,10 @@
     }
 
     .brand-mark { color: var(--gold-light); }
-    .nav-links { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+    .nav-menu { margin-left: auto; }
+    .nav-menu > summary { display: none; }
+    .nav-menu:not([open]) .nav-links { display: flex; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 4px; max-width: 1000px; }
 
     .nav-links a {
       padding: 8px 12px;
@@ -120,11 +123,20 @@
 
     .site-footer { background: var(--navy); color: #e0e4e9; font-size: 0.9rem; }
     .footer-inner { padding-block: 24px; }
-    @media (max-width: 760px) {
+    @media (max-width: 1080px) {
       .site-header { position: static; }
-      .nav-wrap { flex-direction: column; align-items: flex-start; gap: 8px; }
-      .nav-links { margin-left: -8px; gap: 2px; }
-      .nav-links a { padding-inline: 8px; }
+      .nav-wrap { flex-wrap: wrap; flex-direction: row; align-items: center; gap: 8px 20px; padding-block: 12px; }
+      .nav-menu { flex: 1 0 100%; margin-left: 0; }
+      .nav-menu > summary { display: block; width: fit-content; margin-left: auto; padding: 7px 14px; border: 1px solid rgba(255,255,255,.32); border-radius: 999px; color: var(--white); cursor: pointer; font-size: .9rem; font-weight: 700; list-style: none; }
+      .nav-menu > summary::-webkit-details-marker { display: none; }
+      .nav-menu > summary:focus-visible { outline: 3px solid var(--gold-light); outline-offset: 3px; }
+      .nav-menu > summary::after { content: " +"; color: var(--gold-light); }
+      .nav-menu[open] > summary::after { content: " −"; }
+      .nav-menu:not([open]) .nav-links { display: none; }
+      .nav-menu[open] .nav-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; margin-top: 8px; }
+    }
+    @media (max-width: 600px) {
+      .nav-menu[open] .nav-links { grid-template-columns: minmax(0, 1fr); }
     }
   </style>
 </head>
@@ -133,23 +145,20 @@
   <header class="site-header">
     <nav class="nav-wrap" aria-label="Website navigation">
       <a class="brand" href="index.html">Bing <span class="brand-mark">Chilling</span></a>
-      <div class="nav-links">
-        <a href="index.html">Team Charter</a>
-        <a href="index.html#identity">Identity</a>
-        <a href="index.html#purpose">Purpose</a>
-        <a href="index.html#communication">Communication</a>
-        <a href="index.html#decisions">Decisions</a>
-        <a href="index.html#agreements">Agreements</a>
-        <a href="index.html#conflict">Conflict</a>
-        <a href="index.html#success">Success</a>
-        <a href="index.html#personas">Personas</a>
-        <a href="index.html#process-map">Process Map</a>
-        <a href="prototype.html">Prototype</a>
-        <a href="prototype-agenda.html">Prototype Agenda</a>
-        <a href="weekly-reports.html">Weekly Status Reports</a>
-        <a href="testplan.html">Test Plan</a>
-        <a href="change-log.html" class="active" aria-current="page">Change Log</a>
-      </div>
+      <details class="nav-menu" open>
+        <summary>Menu</summary>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="index.html#team-charter">Team Charter</a>
+          <a href="index.html#personas">Personas</a>
+          <a href="index.html#process-map">Process Map</a>
+          <a href="prototype.html">Prototype</a>
+          <a href="prototype-agenda.html">Prototype Agenda</a>
+          <a href="weekly-reports.html">Weekly Status Reports</a>
+          <a href="testplan.html">Test Plan</a>
+          <a href="change-log.html" aria-current="page">Change Log</a>
+        </div>
+      </details>
     </nav>
   </header>
   <main id="main-content" class="page-main">
@@ -210,5 +219,12 @@
   <footer class="site-footer">
     <div class="footer-inner">Bing Chilling · Human-Centered Design · 2026</div>
   </footer>
+  <script>
+    const navigationMenu = document.querySelector(".nav-menu");
+    const desktopNavigation = window.matchMedia("(min-width: 1081px)");
+    const syncNavigationMenu = () => { navigationMenu.open = desktopNavigation.matches; };
+    syncNavigationMenu();
+    desktopNavigation.addEventListener("change", syncNavigationMenu);
+  </script>
 </body>
 </html>
