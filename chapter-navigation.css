@@ -1,0 +1,193 @@
+.chapter-navigation {
+  padding: clamp(32px, 5vw, 52px) 20px;
+  background: #fbf6e9;
+  color: #0b1f3a;
+  text-align: center;
+  font-family: "Outfit", "Avenir Next", Avenir, "Segoe UI", sans-serif;
+}
+
+.chapter-navigation,
+.chapter-navigation * {
+  box-sizing: border-box;
+}
+
+.chapter-navigation-inner {
+  width: min(100%, 850px);
+  margin-inline: auto;
+}
+
+.chapter-navigation-label {
+  margin: 0;
+  color: #8a6500;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.chapter-navigation-counter {
+  margin: 8px 0 0;
+  color: #0b1f3a;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.chapter-navigation-counter-total {
+  color: #64748b;
+  font-size: 0.68em;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.chapter-navigation-title {
+  margin: 4px 0 20px;
+  color: #0b1f3a;
+  font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+  font-weight: 600;
+}
+
+.chapter-navigation-progress {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  align-items: center;
+  width: min(100%, 660px);
+  margin-inline: auto;
+}
+
+.chapter-navigation-progress::before {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  right: 5.55%;
+  left: 5.55%;
+  height: 1px;
+  background: #b8c1cc;
+  content: "";
+}
+
+.chapter-navigation-step {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  width: 100%;
+  height: 44px;
+  margin-inline: auto;
+  place-items: center;
+  border-radius: 999px;
+  color: #94a3b8;
+  text-decoration: none;
+}
+
+.chapter-navigation-step:focus-visible,
+.chapter-navigation-button:focus-visible {
+  outline: 3px solid #c99a22;
+  outline-offset: 3px;
+}
+
+.chapter-navigation-dot {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #94a3b8;
+  border-radius: 50%;
+  background: #fbf6e9;
+  transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.chapter-navigation-step:hover .chapter-navigation-dot {
+  transform: scale(1.2);
+  border-color: #0b1f3a;
+}
+
+.chapter-navigation-step[aria-current="page"] {
+  color: #c99a22;
+}
+
+.chapter-navigation-house {
+  display: block;
+  width: 28px;
+  height: 28px;
+}
+
+.chapter-navigation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.chapter-navigation-button {
+  display: inline-flex;
+  min-width: 132px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 18px;
+  border: 1px solid #0b1f3a;
+  border-radius: 999px;
+  background: #0b1f3a;
+  color: #fffdf7;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.chapter-navigation-button:not(:disabled):hover {
+  transform: translateY(-2px);
+  background: #173557;
+}
+
+.chapter-navigation-button--next {
+  border-color: #c99a22;
+  background: #c99a22;
+  color: #0b1f3a;
+}
+
+.chapter-navigation-button--next:not(:disabled):hover {
+  border-color: #e4bd58;
+  background: #e4bd58;
+}
+
+.chapter-navigation-button:disabled {
+  border-color: #b8c1cc;
+  background: transparent;
+  color: #64748b;
+  cursor: not-allowed;
+}
+
+@media (max-width: 420px) {
+  .chapter-navigation {
+    padding-inline: 12px;
+  }
+
+  .chapter-navigation-step {
+    width: 100%;
+    min-width: 28px;
+  }
+
+  .chapter-navigation-house {
+    width: 24px;
+    height: 24px;
+  }
+
+  .chapter-navigation-button {
+    min-width: 124px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chapter-navigation *,
+  .chapter-navigation *::before,
+  .chapter-navigation *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
