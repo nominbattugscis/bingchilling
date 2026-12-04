@@ -464,10 +464,11 @@
   display: none;
 }
 
-    /* Keep the original Week 12 report styles local to that report. */
+    /* Keep the Week 12 and Week 15 report styles local to those reports. */
     #week12 { --shadow: 0 22px 60px rgba(11, 31, 58, 0.10); }
+    #week15 { --shadow: 0 22px 60px rgba(11, 31, 58, 0.10); }
 
-    @scope (#week12) {
+    @scope (#week12, #week15) {
       .report-card {
         background: var(--white);
         border: 1px solid var(--line);
@@ -745,12 +746,161 @@
       <label for="week-select">
         Select reporting period
         <select id="week-select" class="week-select">
+          <option value="week15">Week 15 — December 3, 2026</option>
           <option value="week12">Week 12</option>
           <option value="week11">Week 11</option>
           <option value="week10">Week 10</option>
         </select>
       </label>
     </div>
+
+<!-- WEEK 15 -->
+<article class="report" id="week15">
+  <div class="report-card">
+    <div class="report-header">
+      <div>
+        <p class="eyebrow">Bīngqílín · Weekly Status Report</p>
+        <h2>Week 15</h2>
+        <p class="report-meta">Team: Bīngqílín</p>
+        <p class="report-meta">Reporting Period: Week 15</p>
+        <p class="report-meta">Report Author: Nancy</p>
+        <p class="report-meta">Report Exported: December 3, 2026, at 6:06 PM</p>
+      </div>
+      <span class="status-badge">
+        <span aria-hidden="true">●</span>
+        On Track
+      </span>
+    </div>
+
+    <div class="report-content">
+      <section class="report-section">
+        <h4 class="section-label">Project Goal</h4>
+        <div class="goal-panel">
+          <p>Our goal is to prepare a functional prototype for presentation, then use the feedback we receive to fix remaining issues and improve the website and app</p>
+        </div>
+      </section>
+
+      <section class="report-section">
+        <h4 class="section-label">Executive Summary</h4>
+        <p class="executive-summary">This week's focus was fine-tuning and updated the handoff documentation.</p>
+      </section>
+
+      <section class="report-section">
+        <div class="two-column">
+          <div>
+            <h4 class="section-label">Accomplishments This Week</h4>
+            <div class="task-card">
+              <span class="task-owner">Nancy</span>
+              <p>Updated handoff documentation.</p>
+            </div>
+            <div class="task-card">
+              <span class="task-owner">Nancy</span>
+              <p>Report author and updated teamsite/Github</p>
+            </div>
+            <div class="task-card">
+              <span class="task-owner">Chris</span>
+              <p>Proofread the handoff document</p>
+            </div>
+            <div class="task-card">
+              <span class="task-owner">Fei</span>
+              <p>Checked for bugs</p>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="section-label">Plan for Next Week</h4>
+            <div class="task-card">
+              <span class="task-owner">Nancy</span>
+              <p>Present final prototype to the client</p>
+            </div>
+            <div class="task-card">
+              <span class="task-owner">Nancy</span>
+              <p>Edit the Github and team site to ensure it matches design principles</p>
+            </div>
+            <div class="task-card">
+              <span class="task-owner">Chris</span>
+              <p>Checked the handoff documentation</p>
+            </div>
+            <div class="task-card">
+              <span class="task-owner">Fei</span>
+              <p>Complete final QA testing for the administrator and client portals and document any remaining bugs after the edits</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="report-section">
+        <h4 class="section-label">Client Interactions, Risks &amp; Blockers</h4>
+        <div class="status-grid">
+          <div class="status-box">
+            <h4>Client Contact</h4>
+            <strong>Ongoing contact</strong>
+            <p>Ongoing contact via messages and a team Zoom meeting.</p>
+          </div>
+          <div class="status-box">
+            <h4>Risks</h4>
+            <strong>None</strong>
+            <p>None.</p>
+          </div>
+          <div class="status-box">
+            <h4>Blockers</h4>
+            <strong>None</strong>
+            <p>None.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="report-section">
+        <h4 class="section-label">Design Principles Check</h4>
+        <div class="principles-grid" aria-label="Design principles checklist">
+          <div class="principle">
+            <span class="principle-check" aria-hidden="true"></span>
+            <span>1. Design meaningful systems</span>
+          </div>
+          <div class="principle checked">
+            <span class="principle-check" aria-hidden="true">✓</span>
+            <span>2. User-first design</span>
+          </div>
+          <div class="principle checked">
+            <span class="principle-check" aria-hidden="true">✓</span>
+            <span>3. Remember the why</span>
+          </div>
+          <div class="principle checked">
+            <span class="principle-check" aria-hidden="true">✓</span>
+            <span>4. Everything on the screen is intentional</span>
+          </div>
+          <div class="principle checked">
+            <span class="principle-check" aria-hidden="true">✓</span>
+            <span>5. Accessibility as a foundation</span>
+          </div>
+          <div class="principle checked">
+            <span class="principle-check" aria-hidden="true">✓</span>
+            <span>6. Look, presentation and content</span>
+          </div>
+          <div class="principle checked">
+            <span class="principle-check" aria-hidden="true">✓</span>
+            <span>7. Consistency</span>
+          </div>
+          <div class="principle checked">
+            <span class="principle-check" aria-hidden="true">✓</span>
+            <span>8. Error prevention and recovery</span>
+          </div>
+          <div class="principle">
+            <span class="principle-check" aria-hidden="true"></span>
+            <span>9. Creative exploration</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="report-section">
+        <h4 class="section-label">Team Reflection — What We Learned</h4>
+        <div class="reflection-panel">
+          <p>We learned how to finalize the details on our team site and to focus on ease of use in the user interface.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</article>
 
 <!-- WEEK 12 -->
 <article class="report" id="week12">
